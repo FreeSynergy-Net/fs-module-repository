@@ -1,0 +1,8 @@
+# Source of the repository module's catalog (`fs-blueprint commands`): the kinds of the module as DATA on the object layer.
+module = "repository"
+contract = "repository"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["repository"]
+commands = []

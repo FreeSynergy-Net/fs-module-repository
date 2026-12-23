@@ -1,0 +1,35 @@
+# Release of the sheet module `repository` on a version tag: a signed noarch RPM and one Windows MSI of `fs-blueprint package module` (module data mode: no binary, no Cargo).
+# Every tag vX.Y.Z creates the release; the tag, `metainfo.xml` and the first CHANGELOG heading say one version (checked before the tag).
+# The called workflow can only have the rights its caller grants and gets the signing secrets only when they are passed by name.
+# Pin to a full commit SHA of a reviewed state of fs-tool-release (NOT @main).
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    # the called workflow can only have the rights its caller grants, and GitHub refuses the whole run at startup when a job of it asks for more than the caller gives:
+    # the central release.yml (all its kinds, its nested _release-* workflows) asks for contents: write (the release), actions: read (the check run of the tag),
+    # id-token: write + attestations: write (the attestation of the files) and packages: write (the container job). Test: crates/fs-release/tests/workflows_caller_permissions.rs
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
+      packages: write
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@1896a0c6a24f48911121eebd61ec6c42e416c3a0
+    with:
+      kind: module                  # module data mode: a sheet module has no binary (commands.toml + metainfo.xml, no Cargo.toml)
+      # binaries stays EMPTY
+      name: repository            # release title "<name> <tag>" (default - repository name)
+      # working-directory: "."
+      # dry-run: false
+      macos: false                   # a sheet module has no macOS build
+      windows-targets: "x86_64"       # the one Windows MSI
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
