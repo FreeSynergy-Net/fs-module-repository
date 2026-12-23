@@ -1,0 +1,22 @@
+# Words of the repository module, German (Unicode MessageFormat 2). The same keys as en.mf2.
+repository.ask.delete = Dieses Repository löschen? Es wird endgültig entfernt.
+repository.ask.delete-kind = Diese Art von Repository löschen? Sie wird endgültig entfernt.
+repository.ask.delete-platform = Diese Plattform löschen? Sie wird endgültig entfernt.
+repository.coverage = Abdeckung
+repository.endpoint = Endpunkt
+repository.holds = Enthält
+repository.kind = Art
+repository.kind.label = Bezeichnung
+repository.kind.name = Name
+repository.name = Name
+repository.object.kind = Art von Repository
+repository.object.platform = Plattform
+repository.object.repository = Repository
+repository.platform = Plattform
+repository.platform.endpoint = Endpunkt
+repository.platform.family = Familie
+repository.platform.name = Name
+repository.platform.ours = Von uns betrieben
+repository.priority = Priorität
+repository.reached-by = Erreicht über
+repository.trust = Vertrauen

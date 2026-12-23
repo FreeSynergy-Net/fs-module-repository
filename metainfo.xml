@@ -2,13 +2,13 @@
 <component type="addon">
   <id>net.freesynergy.repository</id>
   <name>fs-module-repository</name>
-  <summary>The repository module (summary to be written)</summary>
+  <summary>The repository module: the base kind of every data source</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
   <description>
-    <p>The repository module (description to be written)</p>
-    <p>Offers: (to be written)</p>
-    <p>Needs: the object host (fs-module-host) and the settings module.</p>
+    <p>The repository module: the base kind of every data source (a package repository, a git repository, a folder, a calendar, a map tile host, a feed) as one object kind on the shared object layer. First working version.</p>
+    <p>Offers: the object kinds Repository, RepositoryKind (the registry of the sorts of repository) and Platform (the place that runs repositories), and their generic commands, served by the object host. A repository never holds a secret; credentials live only on the connection it is reached by.</p>
+    <p>Needs: the object host (0.4 or newer) and the person module (at least 0.6.3). The kind keys that say what a kind gives and whether it is exported, and the derived hosting value, follow (see CHECKLIST.md).</p>
   </description>
   <releases>
     <release version="0.1.0"/>

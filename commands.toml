@@ -1,8 +1,83 @@
-# Source of the repository module's catalog (`fs-blueprint commands`): the kinds of the module as DATA on the object layer.
+# Source of the repository module's catalog (`fs-blueprint commands`): the base kind of every data source as DATA on the object layer.
+# Cuts: ideas/CUT-repository.md (base kind, floors F1-F5) and ideas/CUT-repository-kinds-hosting-2026-12-23.md (platform, hosting, musts M1-M7 of section 8c).
+# 0.1.0 DECLARES NO NATIVES ("declared = handled"): only the generic words of the object host. Every kind carries `ai_access = "no"` (F4: the base fails closed; a public kind opts in to `read` in its own sheet, no kind inherits it).
+# F1 + F7: NO field of any kind here holds a secret or a credential (the tool has no secret basic word; the start check "no secret field" is a card of the tool owner). Credentials live only on the connection named in `reached_by`.
+# NOT stored here (cards in CHECKLIST.md): `hosting` (M1: derived from platform + ours), `gives`/`exportable` (kind keys the tool and host do not have yet), the rules "holds inside gives" (M3), "no userinfo in endpoint" (M6) and the public audience (M7).
 module = "repository"
 contract = "repository"
 contract_version = "0.1.0"
 scope = "own-contract"
 form_source_level = 2
-provides = ["repository"]
+provides = ["repositories"]
 commands = []
+# The host that serves this sheet (becomes `Requires: fs-object-host >= 0.4` in the package and is carried into the generated commands.json).
+host = ">= 0.4"
+# The rights rule of the whole sheet: a repository belongs to its owner alone for now (F3: a repository a person added is not found by others; the shipped layer is a card).
+rights = "owner-only"
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.6.3" }]
+
+# The registry of the sorts of repository (a registry object, not an enum: more than two things of one sort).
+[[kinds]]
+kind = "repository-kinds"
+ai_access = "no"
+object = "RepositoryKind"
+names = "name"
+label = "repository.object.kind"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+words = [
+  { word = "create", human_only = true },
+  { word = "update", human_only = true },
+  { word = "delete", human_only = true, expect = "required", ask = "repository.ask.delete-kind" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "repository.kind.name" },
+  { name = "label", basic = "text", label = "repository.kind.label" },
+]
+
+# A platform: the place that runs repositories (a forge, a package host, a mail provider). A description only: `ours` never grants trust, never skips a signature check, never changes a permit (M5). No secret (F7).
+[[kinds]]
+kind = "platforms"
+ai_access = "no"
+object = "Platform"
+names = "name"
+label = "repository.object.platform"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+words = [
+  { word = "create", human_only = true },
+  { word = "update", human_only = true },
+  { word = "delete", human_only = true, expect = "required", ask = "repository.ask.delete-platform" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "repository.platform.name" },
+  # a text for now (card: becomes a reference into the platform family registry)
+  { name = "family", basic = "text", label = "repository.platform.family" },
+  { name = "ours", basic = "flag", label = "repository.platform.ours" },
+  { name = "endpoint", basic = "link", label = "repository.platform.endpoint" },
+]
+
+# The base kind: one repository = one data source (git is one kind among many).
+[[kinds]]
+kind = "repositories"
+ai_access = "no"
+object = "Repository"
+names = "name"
+label = "repository.object.repository"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+words = [
+  { word = "create", human_only = true },
+  { word = "update", human_only = true },
+  { word = "delete", human_only = true, expect = "required", ask = "repository.ask.delete" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "repository.name" },
+  { name = "kind", basic = "reference", target = "RepositoryKind", required = true, label = "repository.kind" },
+  # free words for now; they become references to item kinds when the host reads `gives` (card)
+  { name = "holds", basic = "text", multiple = true, label = "repository.holds" },
+  { name = "endpoint", basic = "link", label = "repository.endpoint" },
+  # at most one connection; empty = a local repository. Credentials live only there (F2).
+  { name = "reachedBy", basic = "reference", target = "Connection", label = "repository.reached-by" },
+  { name = "platform", basic = "reference", target = "Platform", label = "repository.platform" },
+  { name = "trust", basic = "reference", target = "Profile", label = "repository.trust" },
+  { name = "coverage", basic = "text", multiple = true, label = "repository.coverage" },
+  { name = "priority", basic = "whole", label = "repository.priority" },
+]

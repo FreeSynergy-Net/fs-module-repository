@@ -1,0 +1,23 @@
+# Words of the repository module (Unicode MessageFormat 2). One entry per label of the kinds in commands.toml.
+# Source of truth; `fs-release pack-texts` packs it.
+repository.ask.delete = Delete this repository? It is removed for good.
+repository.ask.delete-kind = Delete this kind of repository? It is removed for good.
+repository.ask.delete-platform = Delete this platform? It is removed for good.
+repository.coverage = Coverage
+repository.endpoint = Endpoint
+repository.holds = Holds
+repository.kind = Kind
+repository.kind.label = Label
+repository.kind.name = Name
+repository.name = Name
+repository.object.kind = Kind of repository
+repository.object.platform = Platform
+repository.object.repository = Repository
+repository.platform = Platform
+repository.platform.endpoint = Endpoint
+repository.platform.family = Family
+repository.platform.name = Name
+repository.platform.ours = Run by us
+repository.priority = Priority
+repository.reached-by = Reached by
+repository.trust = Trust
